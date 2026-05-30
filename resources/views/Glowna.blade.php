@@ -102,7 +102,7 @@
                         class="bg-gray-700 border-2 border-gray-600 rounded w-full py-2 px-4 text-white focus:outline-none focus:bg-gray-600 focus:border-purple-500"
                         type="text"
                         placeholder="Tytuł posta"
-                        name="tytul">
+                        name="tytul" required>
                 </div>
             </div>
 
@@ -118,7 +118,7 @@
                         class="bg-gray-700 border-2 border-gray-600 rounded w-full py-2 px-4 text-white focus:outline-none focus:bg-gray-600 focus:border-purple-500"
                         type="text"
                         placeholder="Napisz treść postu"
-                        name="tresc">
+                        name="tresc" required>
                 </div>
             </div>
 

@@ -18,12 +18,12 @@ public function post(Request $request)
     ]);
 
 $path = $request->file('zdjecie')->store('posts', 'public');
-
 Posty::create([
     'tytul' => $validated['tytul'],
     'tresc' => $validated['tresc'],
     'zdjecie' => $path, 
     'autor' => Auth::user()->email,
+    'autor_id'=>Auth::id()
 ]);
 
     return redirect()->back()->with('success', 'Post został dodany!');
