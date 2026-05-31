@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Posty extends Model
 {
-    public function autor(){
+    public function tworca(){
         return $this->belongsTo(Osoby::class, 'autor_id');
     }
     protected $table = 'posts';

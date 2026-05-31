@@ -13,6 +13,7 @@ class Glownacontroller extends Controller
     {
         $posty = Posty::all();
         $profil = Auth::user();
+        //$posty = Posty::with('autor')->get();
 
         return view('Glowna', compact('posty', 'profil'));
     }

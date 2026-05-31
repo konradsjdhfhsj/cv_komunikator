@@ -159,7 +159,7 @@
 
             <div class="flex items-center gap-3 mb-4 w-full justify-start">
 
-                <img src="{{$post->avatar !== null ? asset($post->profil->avatar) : asset('dus.png')}}"
+<img src="{{asset('storage/' . $post->tworca->avatar) ?? asset('dus.png') }}" alt="Avatar"
                      class="w-12 h-12 rounded-full border border-black object-cover"
                      alt="Avatar">
 

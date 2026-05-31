@@ -25,10 +25,4 @@ public function logowanie(Request $request)
             'email' => 'Błędny email lub hasło.',
         ])->onlyInput('email');
     }
-    public function wylogowanie(Request $request){
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-        return redirect('/panel');
-    }
 }
