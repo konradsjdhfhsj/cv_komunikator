@@ -22,4 +22,4 @@ Route::post('/glowna/chat', [Glownacontroller::class, 'chat']);
 Route::post('/glowna/post', [Dodajpostcontroller::class, 'post']);
 Route::post('/glowna/akt', [Glownacontroller::class, 'aktprofil']);
 Route::post('/glowna/wylog', [Glownacontroller::class, 'wylogowanie']);
-Route::delete('/usun/{id}', [Glownacontroller::class, 'usun'])->middleware('auth');
+Route::delete('/usun/{id}', [Dodajpostcontroller::class, 'usun'])->middleware('auth');

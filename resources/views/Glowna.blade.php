@@ -201,7 +201,12 @@
 
 {{-- CHAT --}}
 <section id="chat" style="display:none;" class="mt-10 text-center">
-    <h1 class="text-4xl font-bold">CHAT</h1>
+   <h1>Lista osób:</h1>
+    <ul style="color: black;"> <!-- Zmieniono h1 na ul -->
+        @foreach($osoby as $lista)
+            <li>{{ $lista->email }}</li>
+        @endforeach
+    </ul>
 </section>
 
 </body>

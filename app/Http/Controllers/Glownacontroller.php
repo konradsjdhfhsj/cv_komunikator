@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Osoby;
 use App\Models\Posty;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -9,13 +10,14 @@ use Illuminate\Support\Facades\Storage;
 
 class Glownacontroller extends Controller
 {
-    public function glowna() // wyświetlanie (postów oraz profila)
+    public function glowna() // wyświetlanie (postów oraz profila i dancyh z chatu)
     {
         $posty = Posty::all();
         $profil = Auth::user();
+        $osoby = Osoby::all();
         //$posty = Posty::with('autor')->get();
 
-        return view('Glowna', compact('posty', 'profil'));
+        return view('Glowna', compact('posty', 'profil', 'osoby'));
     }
 
     public function aktprofil(Request $request) //Aktualizacja danych profila

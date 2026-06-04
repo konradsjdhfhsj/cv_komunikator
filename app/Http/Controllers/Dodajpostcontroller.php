@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Osoby;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Posty;
@@ -32,15 +33,13 @@ public function post(Request $request)
     return redirect('/glowna')->with('success', 'Post został dodany!');
 
 
+}  public function usun($id)
+{
+    $post = Posty::findOrFail($id);
+    if ($post->autor_id !== auth()->id()) {
+        abort(403, 'Nie masz uprawnień do usunięcia tego posta.');
+    }  $post->delete();
+    return redirect('/glowna')->with('succes', 'Post został usunięty');
 }
-    public function usunpost($id){
-           {
-        $post = Posty::findOrFail($id);
-        if ($post->tworca->id !== auth()->id()) {
-            abort(403, 'Nie masz uprawnień do usunięcia tego posta.');
-        }
-        $post->delete();
-        return redirect()->back()->with('success', 'Post został pomyślnie usunięty.');
-    }
-    }
+
 }
