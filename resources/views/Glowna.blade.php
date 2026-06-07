@@ -145,7 +145,6 @@
 
     </div>
 
-
     {{-- POSTY --}}
 <div class="mt-10 text-center">
 
@@ -184,7 +183,7 @@
             <h6 class="text-xs text-gray-400 w-full text-right mt-auto">
                 {{$post->data}}
             </h6>
-   @if(auth()->check() && auth()->id() === $post->tworca->id)
+            @if(auth()->check() && auth()->id() === $post->tworca->id)
             <form action="/usun/{{ $post->id }}" method="POST" class="flex justify-center mt-5" onsubmit="return confirm('Czy na pewno chcesz usunąć ten post?');">
                 @csrf
                 @method('DELETE')
@@ -198,15 +197,16 @@
     @endforeach
 
 </div>
+</section>
 
 {{-- CHAT --}}
 <section id="chat" style="display:none;" class="mt-10 text-center">
-   <h1>Lista osób:</h1>
-    <ul style="color: black;"> <!-- Zmieniono h1 na ul -->
-        @foreach($osoby as $lista)
-            <li>{{ $lista->email }}</li>
-        @endforeach
-    </ul>
+    <h1 class="mb-4 text-4xl font-bold tracking-tight textüberschrift md:text-5xl lg:text-6xl">Osoby do których możesz napisać:</h1>
+    @foreach($osoby as $lista)
+    <form action="/chat/{{$lista->id}}" method="post" enctype="application/x-www-form-urlencoded">
+<input type="submit" name="adresat" value="{{$lista->email}}" class="w-[300px] mb-[10px] truncate px-4 py-3 font-bold text-slate-900 transition-colors duration-200 bg-lime-400 rounded-lg hover:bg-lime-300 focus:outline-none focus:ring-2 focus:ring-lime-500">
+</form>
+    @endforeach
 </section>
 
 </body>

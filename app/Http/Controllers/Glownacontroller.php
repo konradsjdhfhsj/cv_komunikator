@@ -13,8 +13,8 @@ class Glownacontroller extends Controller
     public function glowna() // wyświetlanie (postów oraz profila i dancyh z chatu)
     {
         $posty = Posty::all();
-        $profil = Auth::user();
         $osoby = Osoby::all();
+        $profil = Auth::user();
         //$posty = Posty::with('autor')->get();
 
         return view('Glowna', compact('posty', 'profil', 'osoby'));

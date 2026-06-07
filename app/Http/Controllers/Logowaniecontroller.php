@@ -15,9 +15,7 @@ public function logowanie(Request $request)
         ]);
 
         if (Auth::attempt(['email' => $credentials['email'], 'password' => $credentials['password']])) {
-            
             $request->session()->regenerate();
-
             return redirect()->intended('/glowna'); 
         }
 
