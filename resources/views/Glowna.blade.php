@@ -34,11 +34,9 @@
 {{-- PROFIL --}}
 <section id="profil" style="display:none;" class="mt-10 text-center">
    <div class="min-h-screen bg-gray-100 flex items-center justify-center">
-
     <form action="/glowna/akt" method="POST"  enctype="multipart/form-data" class="bg-white shadow-xl rounded-3xl p-10 w-full max-w-md space-y-6">
         @csrf   
         <div class="flex flex-col items-center gap-4">
-
             <img src="{{ asset('storage/' . $profil->avatar) }}" alt="Avatar" class="w-32 h-32 rounded-full border-4 border-black object-cover shadow-md">
 
             <label class="cursor-pointer bg-black text-white px-4 py-2 rounded-xl hover:bg-gray-800 transition">Zmień zdjęcie
@@ -69,7 +67,6 @@
         <button type="submit"class="w-full bg-black text-white py-3 rounded-xl font-semibold hover:bg-gray-800 transition">Zapisz zmiany</button>
 
     </form>
-
 </div>
 </section>
 
@@ -201,12 +198,20 @@
 
 {{-- CHAT --}}
 <section id="chat" style="display:none;" class="mt-10 text-center">
-    <h1 class="mb-4 text-4xl font-bold tracking-tight textüberschrift md:text-5xl lg:text-6xl">Osoby do których możesz napisać:</h1>
+    <h1 class="mb-4 text-4xl font-bold tracking-tight textüberschrift md:text-5xl lg:text-6xl">
+        Osoby do których możesz napisać:
+    </h1>
     @foreach($osoby as $lista)
-    <form action="/chat/{{$lista->id}}" method="post" enctype="application/x-www-form-urlencoded">
-<input type="submit" name="adresat" value="{{$lista->email}}" class="w-[300px] mb-[10px] truncate px-4 py-3 font-bold text-slate-900 transition-colors duration-200 bg-lime-400 rounded-lg hover:bg-lime-300 focus:outline-none focus:ring-2 focus:ring-lime-500">
-</form>
-    @endforeach
+        <a href="/chat/{{ $lista->id }}" 
+           class="inline-block w-[300px] mb-[10px] truncate px-4 py-3 font-bold text-slate-900 transition-colors duration-200 bg-lime-400 rounded-lg hover:bg-lime-300 focus:outline-none focus:ring-2 focus:ring-lime-500 text-center">
+            {{ $lista->email }}    
+        </a>
+        @endforeach
+</section>
+
+
+{{-- Wiadomosci --}}
+
 </section>
 
 </body>

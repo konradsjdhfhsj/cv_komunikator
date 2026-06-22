@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Mail\Mailpowitalny;
+use App\Models\Chat;
 use App\Models\Osoby;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
