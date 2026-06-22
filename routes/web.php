@@ -24,10 +24,4 @@ Route::post('/glowna/post', [Dodajpostcontroller::class, 'post']);
 Route::post('/glowna/akt', [Glownacontroller::class, 'aktprofil']);
 Route::post('/glowna/wylog', [Glownacontroller::class, 'wylogowanie']);
 Route::delete('/usun/{id}', [Dodajpostcontroller::class, 'usun'])->middleware('auth');
-Route::post('/chat/{id}', [Chatcontroller::class, 'chat']);
-
-// Trasa do wyświetlenia czatu po kliknięciu w osobę
-Route::get('/chat/{id_adresat}', [Chatcontroller::class, 'Chat'])->middleware('auth');
-
-// Trasa do wysłania wiadomości
-Route::post('/chat/{id_adresat}', [Chatcontroller::class, 'Dodajwiasomosc'])->middleware('auth');
+Route::post('/chat', [Chatcontroller::class, 'wiadomosci']);

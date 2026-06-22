@@ -202,15 +202,22 @@
         Osoby do których możesz napisać:
     </h1>
     @foreach($osoby as $lista)
-        <a href="/chat/{{ $lista->id }}" 
-           class="inline-block w-[300px] mb-[10px] truncate px-4 py-3 font-bold text-slate-900 transition-colors duration-200 bg-lime-400 rounded-lg hover:bg-lime-300 focus:outline-none focus:ring-2 focus:ring-lime-500 text-center">
-            {{ $lista->email }}    
-        </a>
+            <form action="/chat" method="post">
+                @csrf<input type="submit" value="{{$lista->email}}" name="adresat">
+            </form>
         @endforeach
+
+{{-- wiadomosci --}}
+
+@isset($wiadomosci)
+    @foreach($wiadomosci as $chat)
+        <ol>
+            <li>{{ $chat->adresat }}</li>
+        </ol>
+    @endforeach
+@endisset
+
 </section>
-
-
-{{-- Wiadomosci --}}
 
 </section>
 

@@ -22,6 +22,7 @@ return new class extends Migration
                   ->constrained('osoby')
                   ->onDelete('cascade');
             $table->string('wiadomosc');
+            $table->string('avatar')->nullable();
             $table->timestamp('data')->useCurrent();
             $table->timestamps();
         });
