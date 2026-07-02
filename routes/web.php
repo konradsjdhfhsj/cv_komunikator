@@ -5,6 +5,7 @@ use App\Http\Controllers\Dodajpostcontroller;
 use App\Http\Controllers\Glownacontroller;
 use App\Http\Controllers\Logowaniecontroller;
 use App\Http\Controllers\Rejestracjacontroller;
+use App\Http\Controllers\WiadomoscController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -24,4 +25,6 @@ Route::post('/glowna/post', [Dodajpostcontroller::class, 'post']);
 Route::post('/glowna/akt', [Glownacontroller::class, 'aktprofil']);
 Route::post('/glowna/wylog', [Glownacontroller::class, 'wylogowanie']);
 Route::delete('/usun/{id}', [Dodajpostcontroller::class, 'usun'])->middleware('auth');
-Route::post('/chat', [Chatcontroller::class, 'wiadomosci']);
+Route::post('/chat', [Chatcontroller::class, 'chat']);
+Route::post('/wyslij', [WiadomoscController::class, 'chat']);
+//Route::get('/chat', [Chatcontroller::class, 'chat']);

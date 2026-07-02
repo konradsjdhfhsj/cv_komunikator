@@ -22,6 +22,7 @@ class Chat extends Model
         'id_nadawca',
         'id_adresat',
         'wiadomosc',
+        'avatar',
         'data'
     ];
     protected $hidden = [

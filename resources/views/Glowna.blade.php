@@ -37,7 +37,7 @@
     <form action="/glowna/akt" method="POST"  enctype="multipart/form-data" class="bg-white shadow-xl rounded-3xl p-10 w-full max-w-md space-y-6">
         @csrf   
         <div class="flex flex-col items-center gap-4">
-            <img src="{{ asset('storage/' . $profil->avatar) }}" alt="Avatar" class="w-32 h-32 rounded-full border-4 border-black object-cover shadow-md">
+        <img src="{{ asset('storage/' . ($profil?->avatar ?? 'dus.png')) }}" alt="Avatar" class="w-32 h-32 rounded-full border-4 border-black object-cover shadow-md">
 
             <label class="cursor-pointer bg-black text-white px-4 py-2 rounded-xl hover:bg-gray-800 transition">Zmień zdjęcie
                 <input type="file" name="avatar" class="hidden">
@@ -49,17 +49,17 @@
 
             <div>
                 <label class="block text-sm font-semibold mb-1">Imię</label>
-                <input type="text" name="imie" value="{{$profil->imie}}"class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black">
+                <input type="text" name="imie" value="{{ $profil?->imie }}" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black">
             </div>
 
             <div>
                 <label class="block text-sm font-semibold mb-1">Nazwisko</label>
-                <input type="text" name="nazwisko" value="{{$profil->nazwisko}}" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black">
+                <input type="text" name="nazwisko" value="{{$profil?->nazwisko}}" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black">
             </div>
 
             <div>
                 <label class="block text-sm font-semibold mb-1">Email</label>
-                <input type="email" name="email" value="{{$profil->email}}"class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black">
+                <input type="email" name="email" value="{{$profil?->email}}"class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black">
             </div>
 
         </div>
@@ -197,27 +197,48 @@
 </section>
 
 {{-- CHAT --}}
-<section id="chat" style="display:none;" class="mt-10 text-center">
-    <h1 class="mb-4 text-4xl font-bold tracking-tight textüberschrift md:text-5xl lg:text-6xl">
-        Osoby do których możesz napisać:
-    </h1>
-    @foreach($osoby as $lista)
-            <form action="/chat" method="post">
-                @csrf<input type="submit" value="{{$lista->email}}" name="adresat">
+
+{{-- osoby --}}
+<section id="chat" class="mt-10 text-center" style="display: none">
+    <h1 class="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+        Osoby, do których możesz napisać:</h1>
+        <div class="flex justify-center gap-2 mb-6 feel-wrap">
+        @foreach($osoby as $lista)
+            <form action="/chat" method="post" class="inline">
+                @csrf
+                <input type="hidden" name="adresat" value="{{ $lista->email }}">
+                <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">{{ $lista->email }}</button>
             </form>
         @endforeach
-
+    </div>
 {{-- wiadomosci --}}
 
-@isset($wiadomosci)
-    @foreach($wiadomosci as $chat)
-        <ol>
-            <li>{{ $chat->adresat }}</li>
-        </ol>
-    @endforeach
-@endisset
+    @isset($adresat)
+        <div class="max-w-xl mx-auto border rounded p-4 bg-gray-50 text-left">
+            <h3 class="font-bold border-b pb-2 mb-4">Rozmowa z: {{ $adresat }}</h3>
+            
+            <div class="chat-box h-64 overflow-y-auto mb-4 p-2 bg-white border rounded">
+                    @foreach($wiadomosci as $chat)
+                        <div class="mb-2 p-2 rounded max-w-[80%]">
+                            <small class="block text-xs text-gray-500">
+                                <img src="{{ asset('storage/' . ($chat?->avatar ?? 'dus.png')) }}" alt="Avatar" class="w-32 h-32 rounded-full border-4 border-black object-cover shadow-md">
+                                {{ $chat->nadawca == Auth::user()->email ? 'Ty' : $chat->nadawca }}
+                            </small>
+                            <p class="m-0">{{ $chat->wiadomosc }}</p>
+                        </div>
+                    @endforeach
+            </div>
 
-</section>
+           <form action="/wyslij" method="POST" class="flex gap-2">
+            @csrf
+            <input type="hidden" name="adresat" value="{{ $adresat->name ?? $adresat }}">
+            {{-- <input type="hidden" name="id_adresat" value="{{ $adresat->id }}">--}}
+            <input type="text" name="tresc" placeholder="Wpisz wiadomość..." required class="flex-1 px-3 py-2 border rounded">
+            <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">Wyślij</button>
+        </form>
+
+        </div>
+            @endisset
 
 </section>
 
