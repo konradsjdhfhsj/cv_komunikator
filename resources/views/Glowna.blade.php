@@ -221,7 +221,7 @@
                     @foreach($wiadomosci as $chat)
                         <div class="mb-2 p-2 rounded max-w-[80%]">
                             <small class="block text-xs text-gray-500">
-                                <img src="{{ asset('storage/' . ($chat?->avatar ?? 'dus.png')) }}" alt="Avatar" class="w-32 h-32 rounded-full border-4 border-black object-cover shadow-md">
+                                <img src="{{ asset('storage/' . ($chat?->avatar ?? 'dus.png')) }}" alt="Avatar" class="w-[50px] h-[50px] rounded-full border border-black object-cover shadow-sm">
                                 {{ $chat->nadawca == Auth::user()->email ? 'Ty' : $chat->nadawca }}
                             </small>
                             <p class="m-0">{{ $chat->wiadomosc }}</p>
@@ -232,7 +232,6 @@
            <form action="/wyslij" method="POST" class="flex gap-2">
             @csrf
             <input type="hidden" name="adresat" value="{{ $adresat->name ?? $adresat }}">
-            {{-- <input type="hidden" name="id_adresat" value="{{ $adresat->id }}">--}}
             <input type="text" name="tresc" placeholder="Wpisz wiadomość..." required class="flex-1 px-3 py-2 border rounded">
             <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">Wyślij</button>
         </form>

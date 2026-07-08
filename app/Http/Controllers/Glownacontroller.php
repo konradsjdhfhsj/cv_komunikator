@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Chat;
 use App\Models\Osoby;
 use App\Models\Posty;
 use Illuminate\Http\Request;
@@ -43,10 +44,11 @@ class Glownacontroller extends Controller
 
             $path = $request->file('avatar')->store('avatars', 'public');
 
-            $profil->avatar = $path;
+            $profil->avatar = $path;      
         }
 
         $profil->save(); //wylogowanie
+        
 
         return redirect('/glowna');
     }
