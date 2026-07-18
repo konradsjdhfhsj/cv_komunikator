@@ -1,4 +1,4 @@
-# System Zarządzania Zgłoszeniami i Analizy Danych
+# Komunikator 
 
 Projekt stworzony w celach prezentacji umiejętności programistycznych oraz dobrych praktyk inżynierii oprogramowania. Aplikacja demonstruje znajomość zarządzania relacyjnymi bazami danych SQL, konfiguracji środowiskowej, bezpiecznego przechowywania sekretów oraz integracji z serwerem SMTP do obsługi powiadomień.
 
